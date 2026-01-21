@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cell Design Tools</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <h1>Cell Design Tools</h1>
+        <p>
+          Size prismatic cell designs with fast inputs, live results, and a 3D
+          can preview. Estimates are for early comparisons only.
+        </p>
+      </header>
+
+      <main class="grid">
+        <div class="stack">
+          <section class="panel">
+            <h2>Design Factors</h2>
+            <table class="data-table">
+              <tbody>
+                <tr class="section-row">
+                  <th colspan="3">Cell dimensions</th>
+                </tr>
+                <tr>
+                  <td><label for="cell-width">Cell width</label></td>
+                  <td>
+                    <input id="cell-width" type="number" min="0" step="0.1" value="70" />
+                  </td>
+                  <td class="unit">mm</td>
+                </tr>
+                <tr>
+                  <td><label for="cell-height">Cell height</label></td>
+                  <td>
+                    <input id="cell-height" type="number" min="0" step="0.1" value="100" />
+                  </td>
+                  <td class="unit">mm</td>
+                </tr>
+                <tr>
+                  <td><label for="cell-thickness">Cell thickness</label></td>
+                  <td>
+                    <input id="cell-thickness" type="number" min="0" step="0.1" value="10" />
+                  </td>
+                  <td class="unit">mm</td>
+                </tr>
+
+                <tr class="section-row">
+                  <th colspan="3">Electrode dimensions</th>
+                </tr>
+                <tr>
+                  <td><label for="foil-thickness">Foil thickness</label></td>
+                  <td>
+                    <input id="foil-thickness" type="number" min="0" step="0.1" value="15" />
+                  </td>
+                  <td class="unit">um</td>
+                </tr>
+                <tr>
+                  <td><label for="coating-thickness">Coating thickness</label></td>
+                  <td>
+                    <input id="coating-thickness" type="number" min="0" step="0.1" value="85" />
+                  </td>
+                  <td class="unit">um</td>
+                </tr>
+                <tr>
+                  <td><label for="cathode-layers">Cathode layers</label></td>
+                  <td>
+                    <input id="cathode-layers" type="number" min="1" step="1" value="20" />
+                  </td>
+                  <td class="unit">count</td>
+                </tr>
+
+                <tr class="section-row">
+                  <th colspan="3">Separator dimensions</th>
+                </tr>
+                <tr>
+                  <td><label for="separator-thickness">Separator thickness</label></td>
+                  <td>
+                    <input id="separator-thickness" type="number" min="0" step="0.1" value="16" />
+                  </td>
+                  <td class="unit">um</td>
+                </tr>
+                <tr>
+                  <td><label for="separator-width">Separator width</label></td>
+                  <td>
+                    <input id="separator-width" type="number" min="0" step="0.1" value="65" />
+                  </td>
+                  <td class="unit">mm</td>
+                </tr>
+
+                <tr class="section-row">
+                  <th colspan="3">Electrode composition</th>
+                </tr>
+                <tr>
+                  <td><label for="active-material">Active material</label></td>
+                  <td>
+                    <input id="active-material" type="number" min="0" step="0.1" value="93" />
+                  </td>
+                  <td class="unit">%</td>
+                </tr>
+                <tr>
+                  <td><label for="binder">Binder</label></td>
+                  <td>
+                    <input id="binder" type="number" min="0" step="0.1" value="4" />
+                  </td>
+                  <td class="unit">%</td>
+                </tr>
+                <tr>
+                  <td><label for="conductive-agent">Conductive agent</label></td>
+                  <td>
+                    <input id="conductive-agent" type="number" min="0" step="0.1" value="3" />
+                  </td>
+                  <td class="unit">%</td>
+                </tr>
+
+                <tr class="section-row">
+                  <th colspan="3">Electrolyte</th>
+                </tr>
+                <tr>
+                  <td><label for="electrolyte-qty">Filling quantity</label></td>
+                  <td>
+                    <input id="electrolyte-qty" type="number" min="0" step="0.1" value="3.5" />
+                  </td>
+                  <td class="unit">mL</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="composition-status">
+              Composition total:
+              <span id="composition-total" class="status-pill">0%</span>
+              <span id="composition-note" class="status-note"></span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Results</h2>
+            <table class="data-table results-table" aria-live="polite">
+              <tbody>
+                <tr>
+                  <td>Cell weight</td>
+                  <td id="result-weight">0</td>
+                  <td class="unit">g</td>
+                </tr>
+                <tr>
+                  <td>Cell nominal voltage</td>
+                  <td id="result-voltage">0</td>
+                  <td class="unit">V</td>
+                </tr>
+                <tr>
+                  <td>Cell capacity</td>
+                  <td id="result-capacity">0</td>
+                  <td class="unit">Ah</td>
+                </tr>
+                <tr>
+                  <td>Energy density</td>
+                  <td id="result-engr">0</td>
+                  <td class="unit">Wh/kg</td>
+                </tr>
+                <tr>
+                  <td>Energy density</td>
+                  <td id="result-env">0</td>
+                  <td class="unit">Wh/L</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">
+              Estimates use simplified assumptions for early-stage sizing.
+              Validate results with detailed electrochemical models.
+            </p>
+          </section>
+        </div>
+
+        <section class="panel drawing-panel">
+          <h2>3D Cell Drawing</h2>
+          <div class="controls">
+            <label for="cell-format">Cell format</label>
+            <select id="cell-format">
+              <option value="prismatic">Prismatic can</option>
+            </select>
+          </div>
+          <div class="controls">
+            <label for="terminal-location">Terminal location</label>
+            <select id="terminal-location">
+              <option value="top">Top of can</option>
+              <option value="side">Side of can</option>
+            </select>
+          </div>
+          <div class="drawing-card">
+            <svg
+              class="cell-drawing"
+              viewBox="0 0 320 240"
+              role="img"
+              aria-labelledby="drawing-title drawing-desc"
+            >
+              <title id="drawing-title">Prismatic can drawing</title>
+              <desc id="drawing-desc">
+                A simple 3D view of a prismatic can with an adjustable terminal
+                location.
+              </desc>
+              <polygon class="face top" points="70,70 100,40 260,40 230,70" />
+              <polygon class="face side" points="230,70 260,40 260,150 230,180" />
+              <rect class="face front" x="70" y="70" width="160" height="110" />
+              <rect class="cap" x="90" y="52" width="120" height="14" rx="4" />
+              <circle id="terminal-top" class="terminal" cx="190" cy="57" r="6" />
+              <circle id="terminal-side" class="terminal" cx="252" cy="105" r="6" />
+              <line class="edge" x1="70" y1="70" x2="100" y2="40" />
+              <line class="edge" x1="230" y1="70" x2="260" y2="40" />
+              <line class="edge" x1="230" y1="180" x2="260" y2="150" />
+              <line class="edge" x1="70" y1="180" x2="230" y2="180" />
+            </svg>
+            <div class="drawing-meta">
+              <div id="drawing-label">Prismatic can with top terminal</div>
+              <div class="small-note">Terminal location updates the cap view.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
